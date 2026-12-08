@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Home Cleaning Estimate | Phoenix Metro</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#2563EB',
+              hover: '#1D4ED8',
+              light: '#EFF6FF',
+              border: '#BFDBFE',
+            }
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px 0 rgba(15, 23, 42, 0.04)',
+            'card': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
+            'float': '0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04)',
+            'dock': '0 -4px 20px -2px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#2563EB] selection:text-white pb-28 lg:pb-20">
+
+  <!-- =====================================================================
+       TOP NAVIGATION / HEADER BAR
+       ===================================================================== -->
+  <header class="bg-white border-b border-[#E2E8F0]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div>
+          <!-- Top Meta Row -->
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F1F5F9] text-[#334155] border border-[#E2E8F0]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+              Demo quote calculator. All prices and discounts can be customized.
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A]">
+            Instant Home Cleaning Estimate
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-[15px] text-[#475569] max-w-2xl leading-relaxed">
+            Answer a few quick questions below to see your estimated price range with no hidden fees.
+          </p>
+        </div>
+
+        <!-- Crisp Trust Indicators -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#475569] pt-1 lg:pb-1">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Phoenix Metro Area
+          </span>
+          <span class="text-[#CBD5E1]" aria-hidden="true">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            Licensed &amp; Insured
+          </span>
+          <span class="text-[#CBD5E1]" aria-hidden="true">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Free Quote
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+
+    <!-- ===================================================================
+         RECEIPT-STYLE CONFIRMATION SCREEN (Hidden until form submit)
+         =================================================================== -->
+    <section id="confirmation-view" class="hidden max-w-2xl mx-auto" aria-live="polite">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-float overflow-hidden">
+        <!-- Top Status Header -->
+        <div class="px-6 sm:px-8 py-7 border-b border-[#E2E8F0] bg-[#F8FAFC]">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Rate Held
+            </span>
+            <span id="conf-ref-id" class="text-xs font-mono text-[#64748B]">QUOTE #PHX8492</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#0F172A]">
+            Thanks, <span id="conf-first-name">Customer</span>. Your quote is ready.
+          </h2>
+          <p class="mt-1 text-sm text-[#475569]">
+            We will hold this price range for 14 days. You can copy your quote below or go back to make changes.
+          </p>
+        </div>
+
+        <!-- Receipt Body -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Price Summary Callout -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-[#64748B]">Estimated Price Range</p>
+              <p id="conf-price-range" class="text-3xl font-bold tracking-tight text-[#0F172A] tabular-nums mt-0.5">
+                $165 to $200
+              </p>
+            </div>
+            <div class="sm:text-right">
+              <span id="conf-discount-badge" class="hidden inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                15% Recurring Savings Applied
+              </span>
+              <p class="text-xs text-[#64748B] mt-1">Final price confirmed after a quick look at your home</p>
+            </div>
+          </div>
+
+          <!-- Contact Metadata Grid -->
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3">
+              Your Contact &amp; Scheduling Info
+            </h3>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm border border-[#E2E8F0] rounded-xl p-4">
+              <div>
+                <dt class="text-xs text-[#64748B]">Full Name</dt>
+                <dd id="conf-name" class="font-medium text-[#0F172A] mt-0.5">Not provided</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-[#64748B]">Phoenix ZIP Code</dt>
+                <dd id="conf-zip" class="font-medium text-[#0F172A] tabular-nums mt-0.5">Not provided</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-[#64748B]">Email Address</dt>
+                <dd id="conf-email" class="font-medium text-[#0F172A] break-all mt-0.5">Not provided</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-[#64748B]">Phone &amp; Preferred Day</dt>
+                <dd id="conf-phone-day" class="font-medium text-[#0F172A] mt-0.5">Not provided</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Itemized Specifications Table -->
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3">
+              Your Quote Breakdown
+            </h3>
+            <div class="border border-[#E2E8F0] rounded-xl overflow-hidden">
+              <ul id="conf-items-list" class="divide-y divide-[#E2E8F0] text-sm">
+                <!-- Rendered via JS -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              type="button"
+              id="copy-quote-btn"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2563EB] transition-colors cursor-pointer"
+            >
+              <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+              </svg>
+              <span id="copy-btn-text">Copy Quote Summary</span>
+            </button>
+
+            <button
+              type="button"
+              id="edit-estimate-btn"
+              class="sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium text-[#334155] bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] transition-colors cursor-pointer"
+            >
+              Edit Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MAIN 12-COLUMN CONFIGURATOR GRID (2/3 Left, 1/3 Sticky Right)
+         =================================================================== -->
+    <div id="calculator-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT COLUMN (8 of 12 cols = 2/3 width on desktop) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- SECTION 01: HOME DETAILS -->
+        <section class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-7 shadow-card">
+          <div class="flex items-start gap-3.5 pb-5 mb-6 border-b border-[#F1F5F9]">
+            <span class="text-xs font-mono font-semibold text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-1 rounded-md mt-0.5">
+              01
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold tracking-tight text-[#0F172A]">
+                About Your Home
+              </h2>
+              <p class="text-xs sm:text-sm text-[#64748B] mt-0.5">
+                Pick your number of bedrooms, bathrooms, and rough square footage.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Bedrooms Segmented Control -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-sm font-medium text-[#0F172A]">Bedrooms</label>
+                <span id="bedroom-rate-hint" class="text-xs text-[#64748B] tabular-nums">+$25 per bedroom</span>
+              </div>
+              <div id="bedrooms-group" class="grid grid-cols-5 p-1 bg-[#F1F5F9] rounded-lg border border-[#E2E8F0] gap-1" role="radiogroup" aria-label="Bedrooms">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <!-- Bathrooms Segmented Control -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-sm font-medium text-[#0F172A]">Bathrooms</label>
+                <span id="bathroom-rate-hint" class="text-xs text-[#64748B] tabular-nums">+$30 per bathroom</span>
+              </div>
+              <div id="bathrooms-group" class="grid grid-cols-4 p-1 bg-[#F1F5F9] rounded-lg border border-[#E2E8F0] gap-1" role="radiogroup" aria-label="Bathrooms">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <!-- Square Footage Selectable Cards -->
+            <div>
+              <label class="block text-sm font-medium text-[#0F172A] mb-2.5">
+                Approximate Home Size
+              </label>
+              <div id="sqft-group" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Approximate home size">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 02: TYPE OF CLEANING -->
+        <section class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-7 shadow-card">
+          <div class="flex items-start gap-3.5 pb-5 mb-6 border-b border-[#F1F5F9]">
+            <span class="text-xs font-mono font-semibold text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-1 rounded-md mt-0.5">
+              02
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold tracking-tight text-[#0F172A]">
+                Type of Cleaning
+              </h2>
+              <p class="text-xs sm:text-sm text-[#64748B] mt-0.5">
+                Choose the level of cleaning your home needs right now.
+              </p>
+            </div>
+          </div>
+
+          <div id="cleaning-type-group" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Type of cleaning">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- SECTION 03: OPTIONAL ADD-ONS -->
+        <section class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-7 shadow-card">
+          <div class="flex items-start justify-between gap-3 pb-5 mb-6 border-b border-[#F1F5F9]">
+            <div class="flex items-start gap-3.5">
+              <span class="text-xs font-mono font-semibold text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-1 rounded-md mt-0.5">
+                03
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-semibold tracking-tight text-[#0F172A]">
+                  Extra Add Ons
+                </h2>
+                <p class="text-xs sm:text-sm text-[#64748B] mt-0.5">
+                  Add any extra tasks you want included in your visit.
+                </p>
+              </div>
+            </div>
+            <span class="text-xs font-medium text-[#64748B] bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 rounded-md shrink-0">
+              Optional
+            </span>
+          </div>
+
+          <div id="addons-group" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Extra add ons">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- SECTION 04: CLEANING SCHEDULE -->
+        <section class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-7 shadow-card">
+          <div class="flex items-start gap-3.5 pb-5 mb-6 border-b border-[#F1F5F9]">
+            <span class="text-xs font-mono font-semibold text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-1 rounded-md mt-0.5">
+              04
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold tracking-tight text-[#0F172A]">
+                How Often Do You Want Service?
+              </h2>
+              <p class="text-xs sm:text-sm text-[#64748B] mt-0.5">
+                Save on every cleaning when you set up a recurring schedule. Cancel or reschedule anytime.
+              </p>
+            </div>
+          </div>
+
+          <div id="frequency-group" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Cleaning schedule">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- LEAD CAPTURE FORM: LOCK IN THIS ESTIMATE -->
+        <section id="lock-in-section" class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8 shadow-card scroll-mt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-5 mb-6 border-b border-[#F1F5F9]">
+            <div>
+              <h2 class="text-lg sm:text-xl font-semibold tracking-tight text-[#0F172A]">
+                Lock In This Estimate
+              </h2>
+              <p class="text-xs sm:text-sm text-[#64748B] mt-0.5">
+                Enter your details below and we will hold your <strong id="form-inline-range" class="font-semibold text-[#0F172A] tabular-nums">$153 to $187</strong> rate for you.
+              </p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 rounded-md shrink-0">
+              <svg class="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+              Held for 14 Days
+            </span>
+          </div>
+
+          <form id="lead-capture-form" novalidate class="space-y-4">
+            <!-- Validation Error Alert -->
+            <div id="form-error-banner" class="hidden rounded-lg bg-[#FEF2F2] border border-[#FECACA] px-4 py-3 text-xs sm:text-sm text-[#B91C1C]" role="alert">
+              Please fill out the highlighted fields below so we can save your quote.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Full Name -->
+              <div>
+                <label for="lead-name" class="block text-xs font-medium text-[#334155] mb-1.5">
+                  Full Name <span class="text-[#DC2626]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="lead-name"
+                  name="fullName"
+                  required
+                  placeholder="Sarah Miller"
+                  autocomplete="name"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition"
+                />
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label for="lead-email" class="block text-xs font-medium text-[#334155] mb-1.5">
+                  Email Address <span class="text-[#DC2626]">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="lead-email"
+                  name="email"
+                  required
+                  placeholder="sarah@email.com"
+                  autocomplete="email"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <!-- Phone Number -->
+              <div>
+                <label for="lead-phone" class="block text-xs font-medium text-[#334155] mb-1.5">
+                  Phone Number <span class="text-[#DC2626]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="lead-phone"
+                  name="phone"
+                  required
+                  placeholder="(602) 555-0148"
+                  autocomplete="tel"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition tabular-nums"
+                />
+              </div>
+
+              <!-- Phoenix ZIP Code -->
+              <div>
+                <label for="lead-zip" class="block text-xs font-medium text-[#334155] mb-1.5">
+                  Phoenix ZIP Code <span class="text-[#DC2626]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="lead-zip"
+                  name="zipCode"
+                  required
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="85016"
+                  autocomplete="postal-code"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition tabular-nums"
+                />
+              </div>
+
+              <!-- Preferred Day -->
+              <div>
+                <label for="lead-day" class="block text-xs font-medium text-[#334155] mb-1.5">
+                  Preferred Day <span class="text-[#DC2626]">*</span>
+                </label>
+                <select
+                  id="lead-day"
+                  name="preferredDay"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition"
+                >
+                  <option value="Any Day">Any Day</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2563EB] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-subtle"
+              >
+                <span>Lock In This Estimate</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+              <p class="text-center text-xs text-[#64748B] mt-2.5">
+                No deposit required. See your full quote summary right away.
+              </p>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY SUMMARY PANEL (4 of 12 cols = 1/3 width on desktop) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-8">
+        <div class="bg-white rounded-xl border border-[#E2E8F0] shadow-float overflow-hidden">
+          <!-- Estimate Total Header -->
+          <div class="p-6 border-b border-[#E2E8F0] bg-[#F8FAFC]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                Your Estimate
+              </span>
+              <span id="desktop-discount-pill" class="hidden inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                Save 15%
+              </span>
+            </div>
+
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <p id="desktop-price-range" class="text-3xl font-bold tracking-tight text-[#0F172A] tabular-nums">
+                $153 to $187
+              </p>
+              <span id="desktop-per-visit-label" class="text-xs font-medium text-[#64748B]">
+                per visit
+              </span>
+            </div>
+
+            <p class="text-xs text-[#64748B] mt-1.5">
+              Your final price is confirmed after a quick look at your home.
+            </p>
+          </div>
+
+          <!-- Line-by-Line Summary -->
+          <div class="p-6 space-y-5">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3">
+                Selected Options
+              </h3>
+              <ul id="desktop-summary-list" class="divide-y divide-[#F1F5F9] text-xs sm:text-sm">
+                <!-- Populated via JS -->
+              </ul>
+            </div>
+
+            <!-- Recurring Discount Savings Row -->
+            <div id="desktop-savings-box" class="hidden rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <span id="desktop-savings-label" class="font-medium text-[#065F46]">
+                Biweekly Discount (15%)
+              </span>
+              <span id="desktop-savings-amount" class="font-semibold text-[#059669] tabular-nums">
+                Save $26 per visit
+              </span>
+            </div>
+
+            <!-- Primary CTA -->
+            <a
+              href="#lock-in-section"
+              class="w-full py-3 px-4 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors flex items-center justify-center gap-2 shadow-subtle"
+            >
+              <span>Lock In This Rate</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </a>
+
+            <!-- Clean Guarantee Footnote -->
+            <div class="pt-3 border-t border-[#F1F5F9] space-y-2 text-xs text-[#64748B]">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                <span>We bring all cleaning supplies</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                <span>No contracts. Cancel anytime.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       MOBILE EXPANDABLE BREAKDOWN DRAWER & FIXED BOTTOM BAR (< 1024px)
+       ===================================================================== -->
+  <!-- Backdrop for mobile drawer -->
+  <div id="mobile-drawer-backdrop" class="lg:hidden hidden fixed inset-0 z-40 bg-[#0F172A]/40 backdrop-blur-[1px] transition-opacity"></div>
+
+  <!-- Slide-up Breakdown Drawer -->
+  <div id="mobile-breakdown-drawer" class="lg:hidden fixed inset-x-0 bottom-[72px] z-50 hidden bg-white border-t border-[#E2E8F0] rounded-t-2xl shadow-dock p-5 max-h-[75vh] overflow-y-auto">
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#F1F5F9]">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+        Your Quote Breakdown
+      </h3>
+      <button type="button" id="close-drawer-btn" class="text-xs font-medium text-[#475569] hover:text-[#0F172A] px-2 py-1 rounded-md">
+        Close
+      </button>
+    </div>
+    <ul id="mobile-drawer-list" class="divide-y divide-[#F1F5F9] text-sm">
+      <!-- Populated via JS -->
+    </ul>
+    <div id="mobile-drawer-savings" class="hidden mt-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-2.5 flex items-center justify-between text-xs">
+      <span id="mobile-drawer-savings-label" class="font-medium text-[#065F46]">Discount</span>
+      <span id="mobile-drawer-savings-amount" class="font-semibold text-[#059669] tabular-nums">Save $0</span>
+    </div>
+  </div>
+
+  <!-- Sleek Fixed Bottom Bar -->
+  <div id="mobile-sticky-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[#E2E8F0] shadow-dock px-4 py-3">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+      <button type="button" id="toggle-drawer-btn" class="text-left min-w-0 flex-1 group cursor-pointer focus:outline-none">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">Your Estimate</span>
+          <span id="mobile-bar-badge" class="hidden px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+            15% OFF
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span id="mobile-bar-price" class="text-xl font-bold tracking-tight text-[#0F172A] tabular-nums truncate">
+            $153 to $187
+          </span>
+          <svg id="drawer-chevron" class="w-4 h-4 text-[#64748B] transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </div>
+      </button>
+
+      <a
+        href="#lock-in-section"
+        id="mobile-lock-cta"
+        class="shrink-0 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-subtle"
+      >
+        Lock In Rate
+      </a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: PRICING_CONFIG & CALCULATOR ENGINE
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PRICING_CONFIG: EDIT ANY PRICE, MULTIPLIER, ADD-ON, OR DISCOUNT BELOW
+     * =========================================================================
+     * Change any value below and the calculator UI, range math, and itemized
+     * quote summary will automatically update in real time.
+     */
+    const PRICING_CONFIG = {
+      // Base starting rate per visit ($)
+      baseRate: 90,
+
+      // Per-room flat rates ($)
+      perBedroom: 25,
+      perBathroom: 30,
+
+      // Estimate range variance (percentage around calculated midpoint)
+      // 0.10 = 10% below and above
+      rangeVariance: 0.10,
+
+      // Bedroom options
+      bedroomOptions: [
+        { value: 1, label: '1' },
+        { value: 2, label: '2' },
+        { value: 3, label: '3' },
+        { value: 4, label: '4' },
+        { value: 5, label: '5+' },
+      ],
+
+      // Bathroom options
+      bathroomOptions: [
+        { value: 1, label: '1' },
+        { value: 2, label: '2' },
+        { value: 3, label: '3' },
+        { value: 4, label: '4+' },
+      ],
+
+      // Square footage tiers (added before cleaning type multiplier)
+      sqftTiers: [
+        { id: 'under-1500', label: 'Under 1,500 sq ft', price: 0 },
+        { id: '1500-2500',  label: '1,500 to 2,500 sq ft', price: 35 },
+        { id: '2500-3500',  label: '2,500 to 3,500 sq ft', price: 75 },
+        { id: '3500-plus',  label: '3,500+ sq ft', price: 120 },
+      ],
+
+      // Cleaning type multipliers (applied to Base + Bedrooms + Bathrooms + SqFt)
+      cleaningTypes: [
+        {
+          id: 'standard',
+          label: 'Standard Cleaning',
+          multiplier: 1.0,
+          badge: '1.0x',
+          description: 'Regular upkeep for kitchens, bathrooms, floors, and surfaces.'
+        },
+        {
+          id: 'deep',
+          label: 'Deep Clean',
+          multiplier: 1.45,
+          badge: '1.45x',
+          description: 'Detailed scrubbing of baseboards, blinds, vents, and buildup.'
+        },
+        {
+          id: 'move',
+          label: 'Move In / Move Out',
+          multiplier: 1.6,
+          badge: '1.6x',
+          description: 'Full empty home cleaning including inside cabinets and drawers.'
+        }
+      ],
+
+      // Optional add-ons (flat fee added after multiplier, before frequency discount)
+      addOns: [
+        { id: 'oven',    label: 'Inside Oven',      price: 30, note: 'Degrease racks, walls, and glass door' },
+        { id: 'fridge',  label: 'Inside Fridge',    price: 30, note: 'Wipe down shelves, bins, and drawers' },
+        { id: 'windows', label: 'Interior Windows', price: 45, note: 'Clean inside glass, tracks, and sills' },
+        { id: 'pets',    label: 'Heavy Pet Hair',   price: 25, note: 'Extra vacuuming for pet hair and dander' },
+      ],
+
+      // Frequency discounts (decimal percentage off total, e.g., 0.15 = 15% off)
+      frequencies: [
+        { id: 'one-time',  label: 'One Time',  discount: 0,    badge: 'Standard Rate' },
+        { id: 'monthly',   label: 'Monthly',   discount: 0.10, badge: 'Save 10%' },
+        { id: 'bi-weekly', label: 'Biweekly',  discount: 0.15, badge: 'Save 15%' },
+        { id: 'weekly',    label: 'Weekly',    discount: 0.20, badge: 'Save 20%' },
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * CALCULATOR STATE
+     * =========================================================================
+     */
+    const state = {
+      bedrooms: 3,
+      bathrooms: 2,
+      sqftId: '1500-2500',
+      cleaningTypeId: 'standard',
+      selectedAddOns: new Set(),
+      frequencyId: 'bi-weekly',
+      mobileDrawerOpen: false,
+    };
+
+    /**
+     * =========================================================================
+     * REAL-TIME PRICING CALCULATION
+     * =========================================================================
+     */
+    function calculateEstimate() {
+      const sqftTier = PRICING_CONFIG.sqftTiers.find(t => t.id === state.sqftId) || PRICING_CONFIG.sqftTiers[0];
+      const cleaningType = PRICING_CONFIG.cleaningTypes.find(c => c.id === state.cleaningTypeId) || PRICING_CONFIG.cleaningTypes[0];
+      const frequency = PRICING_CONFIG.frequencies.find(f => f.id === state.frequencyId) || PRICING_CONFIG.frequencies[0];
+
+      const bedroomTotal = state.bedrooms * PRICING_CONFIG.perBedroom;
+      const bathroomTotal = state.bathrooms * PRICING_CONFIG.perBathroom;
+      const homeBaseSubtotal = PRICING_CONFIG.baseRate + bedroomTotal + bathroomTotal + sqftTier.price;
+
+      const multipliedSubtotal = homeBaseSubtotal * cleaningType.multiplier;
+
+      const activeAddOns = PRICING_CONFIG.addOns.filter(a => state.selectedAddOns.has(a.id));
+      const addOnsTotal = activeAddOns.reduce((sum, item) => sum + item.price, 0);
+
+      const preDiscountTotal = multipliedSubtotal + addOnsTotal;
+      const discountAmount = preDiscountTotal * frequency.discount;
+      const finalMidpoint = preDiscountTotal - discountAmount;
+
+      const variance = PRICING_CONFIG.rangeVariance;
+      const lowEstimate = Math.round(finalMidpoint * (1 - variance));
+      const highEstimate = Math.round(finalMidpoint * (1 + variance));
+
+      const bedroomOpt = PRICING_CONFIG.bedroomOptions.find(b => b.value === state.bedrooms);
+      const bathroomOpt = PRICING_CONFIG.bathroomOptions.find(b => b.value === state.bathrooms);
+
+      return {
+        bedroomLabel: `${bedroomOpt ? bedroomOpt.label : state.bedrooms} Bedroom${state.bedrooms > 1 ? 's' : ''}`,
+        bathroomLabel: `${bathroomOpt ? bathroomOpt.label : state.bathrooms} Bathroom${state.bathrooms > 1 ? 's' : ''}`,
+        sqftTier,
+        cleaningType,
+        activeAddOns,
+        frequency,
+        discountAmount: Math.round(discountAmount),
+        lowEstimate,
+        highEstimate,
+        formattedRange: `$${lowEstimate.toLocaleString()} to $${highEstimate.toLocaleString()}`
+      };
+    }
+
+    /**
+     * =========================================================================
+     * RENDER CONTROLS
+     * =========================================================================
+     */
+    function renderControls() {
+      document.getElementById('bedroom-rate-hint').textContent = `+$${PRICING_CONFIG.perBedroom} per bedroom`;
+      document.getElementById('bathroom-rate-hint').textContent = `+$${PRICING_CONFIG.perBathroom} per bathroom`;
+
+      // 1. Bedrooms Segmented Pill Control
+      document.getElementById('bedrooms-group').innerHTML = PRICING_CONFIG.bedroomOptions.map(opt => {
+        const isSelected = state.bedrooms === opt.value;
+        return `
+          <button
+            type="button"
+            data-bedrooms="${opt.value}"
+            aria-checked="${isSelected}"
+            role="radio"
+            class="py-2.5 px-2 rounded-md text-sm font-semibold tabular-nums transition-all cursor-pointer ${
+              isSelected
+                ? 'bg-white text-[#0F172A] shadow-subtle ring-1 ring-[#CBD5E1]'
+                : 'text-[#475569] hover:text-[#0F172A]'
+            }"
+          >
+            ${opt.label}
+          </button>
+        `;
+      }).join('');
+
+      // 2. Bathrooms Segmented Pill Control
+      document.getElementById('bathrooms-group').innerHTML = PRICING_CONFIG.bathroomOptions.map(opt => {
+        const isSelected = state.bathrooms === opt.value;
+        return `
+          <button
+            type="button"
+            data-bathrooms="${opt.value}"
+            aria-checked="${isSelected}"
+            role="radio"
+            class="py-2.5 px-2 rounded-md text-sm font-semibold tabular-nums transition-all cursor-pointer ${
+              isSelected
+                ? 'bg-white text-[#0F172A] shadow-subtle ring-1 ring-[#CBD5E1]'
+                : 'text-[#475569] hover:text-[#0F172A]'
+            }"
+          >
+            ${opt.label}
+          </button>
+        `;
+      }).join('');
+
+      // 3. Square Footage Radio Cards
+      document.getElementById('sqft-group').innerHTML = PRICING_CONFIG.sqftTiers.map(tier => {
+        const isSelected = state.sqftId === tier.id;
+        const priceTag = tier.price === 0 ? 'Included' : `+$${tier.price}`;
+        return `
+          <button
+            type="button"
+            data-sqft="${tier.id}"
+            aria-checked="${isSelected}"
+            role="radio"
+            class="flex items-center justify-between px-4 py-3 rounded-lg border text-left transition-all cursor-pointer ${
+              isSelected
+                ? 'bg-[#EFF6FF]/60 border-[#2563EB] ring-1 ring-[#2563EB]'
+                : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+            }"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                isSelected ? 'border-[#2563EB] bg-[#2563EB]' : 'border-[#CBD5E1] bg-white'
+              }">
+                ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+              </span>
+              <span class="text-sm font-medium text-[#0F172A]">${tier.label}</span>
+            </div>
+            <span class="text-xs font-medium tabular-nums ${
+              isSelected ? 'text-[#2563EB] font-semibold' : 'text-[#64748B]'
+            }">
+              ${priceTag}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // 4. Cleaning Types Radio Cards
+      document.getElementById('cleaning-type-group').innerHTML = PRICING_CONFIG.cleaningTypes.map(type => {
+        const isSelected = state.cleaningTypeId === type.id;
+        return `
+          <button
+            type="button"
+            data-cleaning-type="${type.id}"
+            aria-checked="${isSelected}"
+            role="radio"
+            class="flex flex-col justify-between p-4 rounded-lg border text-left transition-all cursor-pointer ${
+              isSelected
+                ? 'bg-[#EFF6FF]/60 border-[#2563EB] ring-1 ring-[#2563EB]'
+                : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-sm font-semibold text-[#0F172A]">${type.label}</span>
+                <span class="text-[11px] font-mono font-medium px-1.5 py-0.5 rounded tabular-nums ${
+                  isSelected
+                    ? 'bg-[#2563EB] text-white'
+                    : 'bg-[#F1F5F9] text-[#475569]'
+                }">
+                  ${type.badge}
+                </span>
+              </div>
+              <p class="text-xs text-[#64748B] leading-relaxed">
+                ${type.description}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 5. Add-Ons Checkbox Rows
+      document.getElementById('addons-group').innerHTML = PRICING_CONFIG.addOns.map(addon => {
+        const isChecked = state.selectedAddOns.has(addon.id);
+        return `
+          <button
+            type="button"
+            data-addon="${addon.id}"
+            aria-pressed="${isChecked}"
+            class="flex items-center justify-between gap-3 p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
+              isChecked
+                ? 'bg-[#EFF6FF]/60 border-[#2563EB] ring-1 ring-[#2563EB]'
+                : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+            }"
+          >
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="w-4 h-4 mt-0.5 rounded flex items-center justify-center shrink-0 border transition-colors ${
+                isChecked
+                  ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                  : 'bg-white border-[#CBD5E1]'
+              }">
+                ${isChecked ? `
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                ` : ''}
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-[#0F172A] truncate">${addon.label}</p>
+                <p class="text-xs text-[#64748B] truncate mt-0.5">${addon.note}</p>
+              </div>
+            </div>
+            <span class="shrink-0 text-xs font-semibold tabular-nums ${
+              isChecked ? 'text-[#2563EB]' : 'text-[#475569]'
+            }">
+              +$${addon.price}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // 6. Frequency Cards
+      document.getElementById('frequency-group').innerHTML = PRICING_CONFIG.frequencies.map(freq => {
+        const isSelected = state.frequencyId === freq.id;
+        const hasDiscount = freq.discount > 0;
+        return `
+          <button
+            type="button"
+            data-frequency="${freq.id}"
+            aria-checked="${isSelected}"
+            role="radio"
+            class="flex flex-col items-start justify-between p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
+              isSelected
+                ? 'bg-[#EFF6FF]/60 border-[#2563EB] ring-1 ring-[#2563EB]'
+                : 'bg-white border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+            }"
+          >
+            <span class="text-sm font-semibold text-[#0F172A]">
+              ${freq.label}
+            </span>
+            <span class="mt-2 inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
+              hasDiscount
+                ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                : 'bg-[#F1F5F9] text-[#64748B]'
+            }">
+              ${freq.badge}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * UPDATE SUMMARIES (Desktop Sticky Card & Mobile Bottom Bar + Drawer)
+     * =========================================================================
+     */
+    function updateSummaries() {
+      const est = calculateEstimate();
+
+      document.getElementById('desktop-price-range').textContent = est.formattedRange;
+      document.getElementById('mobile-bar-price').textContent = est.formattedRange;
+      document.getElementById('form-inline-range').textContent = est.formattedRange;
+
+      document.getElementById('desktop-per-visit-label').textContent =
+        est.frequency.id === 'one-time' ? 'one time' : 'per visit';
+
+      const hasDiscount = est.frequency.discount > 0;
+      const desktopPill = document.getElementById('desktop-discount-pill');
+      const mobileBarBadge = document.getElementById('mobile-bar-badge');
+      const desktopSavingsBox = document.getElementById('desktop-savings-box');
+      const mobileDrawerSavings = document.getElementById('mobile-drawer-savings');
+
+      if (hasDiscount) {
+        const pct = Math.round(est.frequency.discount * 100);
+        desktopPill.textContent = `Save ${pct}%`;
+        desktopPill.classList.remove('hidden');
+
+        mobileBarBadge.textContent = `SAVE ${pct}%`;
+        mobileBarBadge.classList.remove('hidden');
+
+        document.getElementById('desktop-savings-label').textContent = `${est.frequency.label} Savings (${pct}%)`;
+        document.getElementById('desktop-savings-amount').textContent = `Save $${est.discountAmount} per visit`;
+        desktopSavingsBox.classList.remove('hidden');
+
+        document.getElementById('mobile-drawer-savings-label').textContent = `${est.frequency.label} Savings (${pct}%)`;
+        document.getElementById('mobile-drawer-savings-amount').textContent = `Save $${est.discountAmount} per visit`;
+        mobileDrawerSavings.classList.remove('hidden');
+      } else {
+        desktopPill.classList.add('hidden');
+        mobileBarBadge.classList.add('hidden');
+        desktopSavingsBox.classList.add('hidden');
+        mobileDrawerSavings.classList.add('hidden');
+      }
+
+      const addOnsSummary = est.activeAddOns.length > 0
+        ? est.activeAddOns.map(a => `${a.label} (+$${a.price})`).join(', ')
+        : 'None';
+
+      const rows = [
+        { label: 'Rooms', value: `${est.bedroomLabel}, ${est.bathroomLabel}` },
+        { label: 'Home Size', value: est.sqftTier.label },
+        { label: 'Cleaning Type', value: `${est.cleaningType.label} (${est.cleaningType.badge})` },
+        { label: 'Schedule', value: est.frequency.label },
+        { label: 'Add Ons', value: addOnsSummary },
+      ];
+
+      const listHTML = rows.map(row => `
+        <li class="py-2.5 flex items-start justify-between gap-4">
+          <span class="text-[#64748B] shrink-0">${row.label}</span>
+          <span class="font-medium text-[#0F172A] text-right">${row.value}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('desktop-summary-list').innerHTML = listHTML;
+      document.getElementById('mobile-drawer-list').innerHTML = listHTML;
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTIVE EVENTS & MOBILE DRAWER
+     * =========================================================================
+     */
+    function setMobileDrawer(open) {
+      state.mobileDrawerOpen = open;
+      const drawer = document.getElementById('mobile-breakdown-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const chevron = document.getElementById('drawer-chevron');
+
+      if (open) {
+        drawer.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+      } else {
+        drawer.classList.add('hidden');
+        backdrop.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function bindCalculatorEvents() {
+      const workspace = document.getElementById('calculator-workspace');
+
+      workspace.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        let changed = false;
+
+        if (btn.dataset.bedrooms) {
+          state.bedrooms = Number(btn.dataset.bedrooms);
+          changed = true;
+        } else if (btn.dataset.bathrooms) {
+          state.bathrooms = Number(btn.dataset.bathrooms);
+          changed = true;
+        } else if (btn.dataset.sqft) {
+          state.sqftId = btn.dataset.sqft;
+          changed = true;
+        } else if (btn.dataset.cleaningType) {
+          state.cleaningTypeId = btn.dataset.cleaningType;
+          changed = true;
+        } else if (btn.dataset.addon) {
+          const id = btn.dataset.addon;
+          if (state.selectedAddOns.has(id)) {
+            state.selectedAddOns.delete(id);
+          } else {
+            state.selectedAddOns.add(id);
+          }
+          changed = true;
+        } else if (btn.dataset.frequency) {
+          state.frequencyId = btn.dataset.frequency;
+          changed = true;
+        }
+
+        if (changed) {
+          renderControls();
+          updateSummaries();
+        }
+      });
+
+      // Mobile drawer toggles
+      document.getElementById('toggle-drawer-btn').addEventListener('click', () => {
+        setMobileDrawer(!state.mobileDrawerOpen);
+      });
+      document.getElementById('close-drawer-btn').addEventListener('click', () => {
+        setMobileDrawer(false);
+      });
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => {
+        setMobileDrawer(false);
+      });
+      document.getElementById('mobile-lock-cta').addEventListener('click', () => {
+        setMobileDrawer(false);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * FORM VALIDATION, CONFIRMATION RECEIPT & CLIPBOARD COPY
+     * =========================================================================
+     */
+    let latestPlainTextQuote = '';
+
+    function bindFormEvents() {
+      const form = document.getElementById('lead-capture-form');
+      const errorBanner = document.getElementById('form-error-banner');
+      const nameInput = document.getElementById('lead-name');
+      const emailInput = document.getElementById('lead-email');
+      const phoneInput = document.getElementById('lead-phone');
+      const zipInput = document.getElementById('lead-zip');
+      const daySelect = document.getElementById('lead-day');
+
+      zipInput.addEventListener('input', () => {
+        zipInput.value = zipInput.value.replace(/\D/g, '').slice(0, 5);
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const zip = zipInput.value.trim();
+        const day = daySelect.value;
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const zipValid = /^\d{5}$/.test(zip);
+        const phoneValid = phone.replace(/\D/g, '').length >= 7;
+
+        const fields = [
+          { el: nameInput, valid: name.length > 1 },
+          { el: emailInput, valid: emailValid },
+          { el: phoneInput, valid: phoneValid },
+          { el: zipInput, valid: zipValid },
+        ];
+
+        let allValid = true;
+        fields.forEach(({ el, valid }) => {
+          if (!valid) {
+            allValid = false;
+            el.classList.add('border-[#DC2626]', 'ring-2', 'ring-[#DC2626]/15');
+          } else {
+            el.classList.remove('border-[#DC2626]', 'ring-2', 'ring-[#DC2626]/15');
+          }
+        });
+
+        if (!allValid) {
+          errorBanner.classList.remove('hidden');
+          const firstInvalid = fields.find(f => !f.valid);
+          if (firstInvalid) firstInvalid.el.focus();
+          return;
+        }
+
+        errorBanner.classList.add('hidden');
+        setMobileDrawer(false);
+
+        const est = calculateEstimate();
+        const firstName = name.split(' ')[0];
+        const refNum = `PHX${Math.floor(1000 + Math.random() * 9000)}`;
+
+        document.getElementById('conf-ref-id').textContent = `QUOTE #${refNum}`;
+        document.getElementById('conf-first-name').textContent = firstName;
+        document.getElementById('conf-price-range').textContent = est.formattedRange;
+        document.getElementById('conf-name').textContent = name;
+        document.getElementById('conf-zip').textContent = `${zip} (Phoenix Metro)`;
+        document.getElementById('conf-email').textContent = email;
+        document.getElementById('conf-phone-day').textContent = `${phone} • ${day}`;
+
+        const confDiscountBadge = document.getElementById('conf-discount-badge');
+        if (est.frequency.discount > 0) {
+          const pct = Math.round(est.frequency.discount * 100);
+          confDiscountBadge.textContent = `${pct}% ${est.frequency.label} Discount Applied (Save $${est.discountAmount} per visit)`;
+          confDiscountBadge.classList.remove('hidden');
+        } else {
+          confDiscountBadge.classList.add('hidden');
+        }
+
+        const addOnsText = est.activeAddOns.length > 0
+          ? est.activeAddOns.map(a => `${a.label} (+$${a.price})`).join(', ')
+          : 'None';
+
+        const summaryItems = [
+          { label: 'Home Details', value: `${est.bedroomLabel}, ${est.bathroomLabel}` },
+          { label: 'Home Size', value: `${est.sqftTier.label} (${est.sqftTier.price === 0 ? 'Included' : '+$' + est.sqftTier.price})` },
+          { label: 'Cleaning Type', value: `${est.cleaningType.label} (${est.cleaningType.badge})` },
+          { label: 'Extra Add Ons', value: addOnsText },
+          { label: 'Schedule', value: `${est.frequency.label}${est.frequency.discount > 0 ? ' (' + Math.round(est.frequency.discount * 100) + '% off)' : ''}` },
+          { label: 'Estimated Price Range', value: est.formattedRange, highlight: true },
+        ];
+
+        document.getElementById('conf-items-list').innerHTML = summaryItems.map(item => `
+          <li class="px-4 py-3.5 flex items-start justify-between gap-4 ${item.highlight ? 'bg-[#F8FAFC]' : 'bg-white'}">
+            <span class="text-[#64748B]">${item.label}</span>
+            <span class="${item.highlight ? 'font-bold text-[#0F172A] text-base tabular-nums' : 'font-medium text-[#0F172A]'} text-right">
+              ${item.value}
+            </span>
+          </li>
+        `).join('');
+
+        latestPlainTextQuote = [
+          `HOME CLEANING QUOTE (${refNum})`,
+          '',
+          `Estimated Price Range: ${est.formattedRange}`,
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Phone: ${phone}`,
+          `Phoenix ZIP Code: ${zip}`,
+          `Preferred Day: ${day}`,
+          '',
+          `Home Details: ${est.bedroomLabel}, ${est.bathroomLabel}`,
+          `Home Size: ${est.sqftTier.label}`,
+          `Cleaning Type: ${est.cleaningType.label}`,
+          `Extra Add Ons: ${addOnsText}`,
+          `Schedule: ${est.frequency.label}`,
+        ].join('\n');
+
+        document.getElementById('calculator-workspace').classList.add('hidden');
+        document.getElementById('mobile-sticky-bar').classList.add('hidden');
+        document.getElementById('confirmation-view').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Copy Quote Summary Button
+      const copyBtn = document.getElementById('copy-quote-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+
+      copyBtn.addEventListener('click', () => {
+        const tempTextArea = document.createElement('textarea');
+        tempTextArea.value = latestPlainTextQuote;
+        tempTextArea.style.position = 'fixed';
+        tempTextArea.style.opacity = '0';
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+
+        try {
+          document.execCommand('copy');
+          copyBtnText.textContent = 'Copied!';
+          copyBtn.classList.remove('bg-[#2563EB]', 'hover:bg-[#1D4ED8]');
+          copyBtn.classList.add('bg-[#059669]', 'hover:bg-[#047857]');
+
+          setTimeout(() => {
+            copyBtnText.textContent = 'Copy Quote Summary';
+            copyBtn.classList.remove('bg-[#059669]', 'hover:bg-[#047857]');
+            copyBtn.classList.add('bg-[#2563EB]', 'hover:bg-[#1D4ED8]');
+          }, 2200);
+        } catch (err) {
+          copyBtnText.textContent = 'Unable to Copy';
+        } finally {
+          document.body.removeChild(tempTextArea);
+        }
+      });
+
+      // Return to Calculator
+      document.getElementById('edit-estimate-btn').addEventListener('click', () => {
+        document.getElementById('confirmation-view').classList.add('hidden');
+        document.getElementById('calculator-workspace').classList.remove('hidden');
+        document.getElementById('mobile-sticky-bar').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * INITIALIZE
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderControls();
+      updateSummaries();
+      bindCalculatorEvents();
+      bindFormEvents();
+    });
+  </script>
+</body>
+</html>
